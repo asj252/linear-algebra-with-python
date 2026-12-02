@@ -75,6 +75,6 @@ site:
     logo: ../images/logo.png
     favicon: ../images/favicon.png
     logo_text: Linear Algebra with Python
-  template: book-theme
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
   parts:
     primary_sidebar_footer: sidebar-footer.md
