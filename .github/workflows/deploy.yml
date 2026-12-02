@@ -27,13 +27,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Jupyter Book
-        run: pip install "jupyter-book>=2,<3"
+      - name: Install book and browser build tools
+        run: python -m pip install "jupyter-book==2.1.5" -r shared/browser_pages/requirements.txt
       # One build per language folder; add tc/ and sc/ here when they are published.
       - name: Build English edition
         working-directory: en
         env:
-          BASE_URL: /${{ github.event.repository.name }}/en
+          BASE_URL: ${{ steps.pages.outputs.base_path }}/en
         run: jupyter-book build --html
       - name: Assemble site
         env:
@@ -57,7 +57,11 @@ jobs:
           if grep -q localhost _site/en/sitemap.xml _site/en/robots.txt; then
             echo "sitemap.xml or robots.txt still points to localhost"; exit 1
           fi
-      - uses: actions/upload-pages-artifact@v3
+      - name: Build browser-executable notebooks and connect the book pages
+        run: |
+          python shared/browser_pages/build.py --root . --editions en --output _site/lite
+          python shared/browser_pages/book_links.py --site _site --editions en
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - id: deployment

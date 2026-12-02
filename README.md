@@ -14,6 +14,7 @@ An-Sheng Jhang and Ping-Zen Ong
 
 Every notebook can be run in the browser without installing anything:
 
+- **On the book site**: choose **Run on this page** on a chapter, or **Open full notebook** for JupyterLab. Start with **Run → Run All Cells**, then edit a cell and press Shift+Enter to run it again. [Try the Iris PCA notebook](https://asj252.github.io/linear-algebra-with-python/lite/lab/index.html?path=en%2FEN_EXP13_Iris_PCA.ipynb).
 - **Google Colab**: use the Colab links in the table below (a Google account is required).
 - **Binder**: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/asj252/linear-algebra-with-python/HEAD) — starts JupyterLab with all dependencies; the first launch can take a few minutes.
 
@@ -26,7 +27,7 @@ pip install -r requirements.txt jupyterlab
 jupyter lab
 ```
 
-The interactive figures use Plotly `FigureWidget` and ipywidgets, which work best in JupyterLab. The read-online site shows the text, code and saved output; the sliders need a live Jupyter kernel, so use Colab, Binder or a local JupyterLab for those.
+The Pages edition runs Python on your device using JupyterLite and Pyodide. The first launch downloads the runtime and packages from the book site. Your edits stay in this browser. Use JupyterLab's File menu to download your edited notebook.
 
 ## Contents
 

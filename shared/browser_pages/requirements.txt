@@ -1,0 +1,15 @@
+jupyterlite-core==0.8.1
+jupyterlite-pyodide-kernel==0.8.3
+jupyterlab==4.5.3
+jupyterlab-myst==2.6.0
+ipywidgets==8.1.8
+jupyterlab-widgets==3.0.16
+anywidget==0.9.21
+plotly==6.3.0
+narwhals==2.7.0
+nbformat==5.10.4
+PyYAML==6.0.3
+numpy==2.4.2
+scipy==1.17.1
+scikit-learn==1.8.0
+joblib==1.5.3

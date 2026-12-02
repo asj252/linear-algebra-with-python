@@ -1,0 +1,8 @@
+# Browser notebook assets
+
+The book's own text, code and figures retain the licenses declared by its source edition.
+
+* **20 Newsgroups by date.** Distribution by Nelson Liu of the 20 Newsgroups collection associated with Ken Lang and the chronological distribution published by Jason Rennie. This site converts the official scikit-learn archive to the scikit-learn 1.8 dataset cache format and stores portable filenames. The posts and labels are retained. [Figshare record](https://doi.org/10.6084/m9.figshare.3829962) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+* **Database of Faces.** Images from the database created by AT&T Laboratories Cambridge / Olivetti Research Laboratory. The scikit-learn distribution uses the MATLAB edition made available by Sam Roweis and deposited by Nelson Liu. This build converts those pixels to scikit-learn's cache format. [Original database](https://cam-orl.co.uk/facedatabase.html) · [Figshare record](https://doi.org/10.6084/m9.figshare.3829989) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+* **Noto Sans CJK, version 2.004.** Chinese editions include the selected SC or TC font and its SIL Open Font License 1.1 in a separate data wheel. [Noto CJK](https://github.com/notofonts/noto-cjk).
+* Pyodide 314.0.4 packages retain the license metadata and notices in their original wheels. Plotly.py, Plotly.js, anywidget, JupyterLite and Jupyter widget components retain the license files in their original packages or built frontend bundles. Host-side scientific libraries are pinned in `requirements.txt`. Browser-side scientific wheels are selected from the hash-verified Pyodide lockfile. The remaining browser wheel URLs and SHA-256 values are in `wheels.json`.

@@ -1,0 +1,26 @@
+.book-notebook-controls {
+  margin-block: 1rem;
+}
+.book-notebook-controls > a,
+.book-notebook-controls summary {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
+.book-notebook-controls details:not([open]) {
+  display: inline-block;
+  margin-inline-end: 1.25rem;
+}
+.book-notebook-controls details[open] {
+  margin-block-end: .5rem;
+}
+.book-notebook-controls p {
+  margin-block: .5rem;
+}
+.book-notebook-controls iframe {
+  display: block;
+  width: 100%;
+  height: min(75vh, 54rem);
+  border: 1px solid currentColor;
+}
