@@ -29,15 +29,20 @@ jobs:
           python-version: "3.12"
       - name: Install book and browser build tools
         run: python -m pip install "jupyter-book==2.1.5" -r shared/browser_pages/requirements.txt
-      # One build per language folder; add tc/ and sc/ here when they are published.
+      # One build per published language folder (en, sc).
       - name: Build English edition
         working-directory: en
         env:
           BASE_URL: ${{ steps.pages.outputs.base_path }}/en
         run: jupyter-book build --html
+      - name: Build Simplified Chinese edition
+        working-directory: sc
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_path }}/sc
+        run: jupyter-book build --html
       - name: Assemble site
         env:
-          # e.g. https://asj252.github.io/linear-algebra-with-python
+          # e.g. https://linalg.stoneware.tech
           SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           mkdir -p _site
@@ -45,22 +50,24 @@ jobs:
           cp images/logo.png _site/
           # Search Console ownership file (google<token>.html); keep it published or verification is lost.
           find . -maxdepth 1 -name 'google*.html' -exec cp {} _site/ \;
-          cp -r en/_build/html _site/en
-          # The static build writes sitemap.xml and robots.txt by crawling its own local
-          # theme server, so every URL there starts with http://localhost:3000.
-          # Point them at the published site; page URLs get the trailing slash GitHub Pages serves.
-          sed -i -E \
-            -e "s#<loc>http://localhost:3000</loc>#<loc>${SITE_URL}/en/</loc>#" \
-            -e "s#<loc>http://localhost:3000/([^<]+)</loc>#<loc>${SITE_URL}/en/\1/</loc>#" \
-            -e "s#http://localhost:3000#${SITE_URL}/en#g" \
-            _site/en/sitemap.xml _site/en/robots.txt
-          if grep -q localhost _site/en/sitemap.xml _site/en/robots.txt; then
-            echo "sitemap.xml or robots.txt still points to localhost"; exit 1
-          fi
+          for lang in en sc; do
+            cp -r "${lang}/_build/html" "_site/${lang}"
+            # The static build writes sitemap.xml and robots.txt by crawling its own local
+            # theme server, so every URL there starts with http://localhost:3000.
+            # Point them at the published site; page URLs get the trailing slash GitHub Pages serves.
+            sed -i -E \
+              -e "s#<loc>http://localhost:3000</loc>#<loc>${SITE_URL}/${lang}/</loc>#" \
+              -e "s#<loc>http://localhost:3000/([^<]+)</loc>#<loc>${SITE_URL}/${lang}/\1/</loc>#" \
+              -e "s#http://localhost:3000#${SITE_URL}/${lang}#g" \
+              "_site/${lang}/sitemap.xml" "_site/${lang}/robots.txt"
+            if grep -q localhost "_site/${lang}/sitemap.xml" "_site/${lang}/robots.txt"; then
+              echo "${lang}: sitemap.xml or robots.txt still points to localhost"; exit 1
+            fi
+          done
       - name: Build browser-executable notebooks and connect the book pages
         run: |
-          python shared/browser_pages/build.py --root . --editions en --output _site/lite
-          python shared/browser_pages/book_links.py --site _site --editions en
+          python shared/browser_pages/build.py --root . --editions en sc --output _site/lite
+          python shared/browser_pages/book_links.py --site _site --editions en sc
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

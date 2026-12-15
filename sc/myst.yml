@@ -1,0 +1,80 @@
+version: 1
+project:
+  title: Linear Algebra with Python
+  description: 以 Jupyter Notebook 写成的线性代数教材，从线性映射的几何出发，附完整证明与 Python 实验，由向量一直讲到奇异值分解。
+  keywords:
+    - 线性代数
+    - Python
+    - Jupyter
+    - 交互式
+    - 特征值
+    - 奇异值分解
+    - SVD
+    - ipywidgets
+    - Plotly
+  authors:
+    - name: An-Sheng Jhang
+    - name: Ping-Zen Ong
+  github: asj252/linear-algebra-with-python
+  numbering:
+    title: false
+    headings: false
+  toc:
+    - file: intro.md
+    - file: SC_Common_Notations.md
+    - file: SC_Chap1_Set.ipynb
+    - file: SC_Chap2_Vector.ipynb
+      children:
+        - file: SC_Chap2_Vector_Exercises.ipynb
+    - file: SC_Chap3_Linear_Transformation_Matrix.ipynb
+      children:
+        - file: SC_Chap3_Linear_Transformation_Matrix_Exercises.ipynb
+        - file: SC_EXP1.ipynb
+        - file: SC_EXP2.ipynb
+    - file: SC_Chap4_Abstract_Linear_Space.ipynb
+      children:
+        - file: SC_Chap4_Abstract_Linear_Space_Exercises.ipynb
+        - file: SC_EXP3_Tensor_Product.ipynb
+    - file: SC_Chap5_Block_Matrix.ipynb
+      children:
+        - file: SC_Chap5_Block_Matrix_Exercises.ipynb
+        - file: SC_EXP4.ipynb
+        - file: SC_EXP5.ipynb
+    - file: SC_Chap6_Linear_System.ipynb
+      children:
+        - file: SC_Chap6_Linear_System_Exercises.ipynb
+        - file: SC_EXP6.ipynb
+    - file: SC_Chap7_Determinant.ipynb
+      children:
+        - file: SC_Chap7_Determinant_Exercises.ipynb
+    - file: SC_Chap8_Eigenvalue_Problem.ipynb
+      children:
+        - file: SC_Chap8_Eigenvalue_Problem_Exercises.ipynb
+        - file: SC_EXP7_Eigenvalue_Multiplicity.ipynb
+        - file: SC_EXP8_Markov.ipynb
+    - file: SC_Chap9_Inner_Product_Space.ipynb
+      children:
+        - file: SC_Chap9_Inner_Product_Space_Exercises.ipynb
+        - file: SC_EXP9_GramSchmidt.ipynb
+    - file: SC_Chap10_Quantum_Physics.ipynb
+      children:
+        - file: SC_Chap10_Quantum_Physics_Exercises.ipynb
+        - file: SC_EXP10_Bloch_Sphere.ipynb
+    - file: SC_Chap11_Singular_Value_Decomposition.ipynb
+      children:
+        - file: SC_EXP11_LSA.ipynb
+        - file: SC_EXP12_Eigenfaces.ipynb
+        - file: SC_EXP13_Iris_PCA.ipynb
+
+site:
+  nav:
+    - title: English
+      url: https://linalg.stoneware.tech/en/
+  options:
+    folders: true
+    logo: ../images/logo.png
+    favicon: ../images/favicon.png
+    logo_text: 线性代数与 Python
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
+  parts:
+    primary_sidebar_footer: sidebar-footer.md

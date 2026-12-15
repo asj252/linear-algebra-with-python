@@ -70,6 +70,9 @@ project:
         - file: EN_EXP13_Iris_PCA.ipynb
 
 site:
+  nav:
+    - title: Simplified Chinese
+      url: https://linalg.stoneware.tech/sc/
   options:
     folders: true
     logo: ../images/logo.png
