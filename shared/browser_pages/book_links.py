@@ -8,6 +8,24 @@ from pathlib import Path
 from urllib.parse import quote
 
 ASSETS = Path(__file__).resolve().parent
+CF_WEB_ANALYTICS_SNIPPET = (
+    "<!-- Cloudflare Web Analytics -->"
+    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+    "data-cf-beacon='{\"token\": \"d9d7a8f9f932452aa5410348a5d73c04\"}'></script>"
+    "<!-- End Cloudflare Web Analytics -->"
+)
+
+
+def inject_analytics(entry):
+    html = entry.read_text("utf-8")
+    if "static.cloudflareinsights.com/beacon.min.js" in html:
+        return
+    if "</body>" not in html:
+        raise ValueError(f"Missing HTML body in {entry}")
+    entry.write_text(
+        html.replace("</body>", CF_WEB_ANALYTICS_SNIPPET + "</body>", 1),
+        encoding="utf-8",
+    )
 
 
 def attach(site, edition):
@@ -44,13 +62,13 @@ def attach(site, edition):
         route = page["url"].strip("/")
         entry = book / route / "index.html"
         html = entry.read_text("utf-8")
-        if 'data-book-notebooks' in html:
-            continue
-        asset = quote(posixpath.relpath("book-run", start=route or "."))
-        tags = f'<script type="module" src="{asset}.mjs" data-book-notebooks></script>'
-        if "</head>" not in html:
-            raise ValueError(f"Missing HTML head in {entry}")
-        entry.write_text(html.replace("</head>", tags + "</head>", 1), encoding="utf-8")
+        if 'data-book-notebooks' not in html:
+            asset = quote(posixpath.relpath("book-run", start=route or "."))
+            tags = f'<script type="module" src="{asset}.mjs" data-book-notebooks></script>'
+            if "</head>" not in html:
+                raise ValueError(f"Missing HTML head in {entry}")
+            entry.write_text(html.replace("</head>", tags + "</head>", 1), encoding="utf-8")
+        inject_analytics(entry)
     print(f"{edition}: connected {len(routes)} MyST pages to JupyterLite")
 
 
@@ -61,3 +79,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     for selected in args.editions:
         attach(args.site, selected)
+    lite_index = args.site / "lite" / "lab" / "index.html"
+    if lite_index.is_file():
+        inject_analytics(lite_index)
